@@ -23,7 +23,7 @@ import { extractYouTubeId, getYouTubeEmbedUrl, getYouTubeThumbnailUrl } from '..
       @if (vehicle(); as v) {
         
         <!-- Navigation Breadcrumbs -->
-        <nav class="mb-6 flex text-xs font-semibold text-slate-500 gap-2">
+        <nav class="mb-5 flex flex-wrap items-center text-sm sm:text-xs font-semibold text-slate-500 gap-2">
           <a routerLink="/" class="hover:text-blue-600">Inicio</a>
           <span>/</span>
           <a routerLink="/catalogo" class="hover:text-blue-600">Catálogo</a>
@@ -139,7 +139,7 @@ import { extractYouTubeId, getYouTubeEmbedUrl, getYouTubeThumbnailUrl } from '..
                       </svg>
                     </div>
                     <div>
-                      <span class="block text-[9px] uppercase font-bold tracking-widest text-emerald-250">Tecnología Sustentable</span>
+                      <span class="block text-[9px] uppercase font-bold tracking-widest text-emerald-100">Tecnología Sustentable</span>
                       <span class="text-xs font-black">100% Ecológico & Eléctrico</span>
                     </div>
                   </div>
@@ -174,7 +174,7 @@ import { extractYouTubeId, getYouTubeEmbedUrl, getYouTubeThumbnailUrl } from '..
                   </span>
                 </div>
               </div>
-              <div [class]="isEV() ? 'mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2.5 border-b border-emerald-250/50 dark:border-emerald-800/40 pb-4' : 'mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2.5 border-b border-slate-200 pb-4'">
+              <div [class]="isEV() ? 'mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2.5 border-b border-emerald-200/50 dark:border-emerald-800/40 pb-4' : 'mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2.5 border-b border-slate-200 pb-4'">
                 <!-- Año -->
                 <div [class]="specPillClass()">
                   <div class="flex h-7 w-7 items-center justify-center rounded-md shrink-0" [class]="isEV() ? 'bg-emerald-500/10 text-emerald-600' : 'bg-blue-50 text-blue-600'">
@@ -183,8 +183,8 @@ import { extractYouTubeId, getYouTubeEmbedUrl, getYouTubeThumbnailUrl } from '..
                     </svg>
                   </div>
                   <div class="min-w-0">
-                    <span class="block text-[9px] uppercase font-bold text-slate-455">Año</span>
-                    <span class="text-xs font-semibold text-slate-900 dark:text-white leading-tight">{{ v.anio }}</span>
+                    <span class="block text-[10px] uppercase font-bold text-slate-500">Año</span>
+                    <span class="text-sm sm:text-xs font-semibold text-slate-900 dark:text-white leading-tight">{{ v.anio }}</span>
                   </div>
                 </div>
 
@@ -196,8 +196,8 @@ import { extractYouTubeId, getYouTubeEmbedUrl, getYouTubeThumbnailUrl } from '..
                     </svg>
                   </div>
                   <div class="min-w-0">
-                    <span class="block text-[9px] uppercase font-bold text-slate-455">Recorrido</span>
-                    <span class="text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight">{{ v.kilometraje | number:'1.0-0' }} km</span>
+                    <span class="block text-[10px] uppercase font-bold text-slate-500">Recorrido</span>
+                    <span class="text-sm sm:text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight">{{ v.kilometraje | number:'1.0-0' }} km</span>
                   </div>
                 </div>
 
@@ -209,8 +209,8 @@ import { extractYouTubeId, getYouTubeEmbedUrl, getYouTubeThumbnailUrl } from '..
                     </svg>
                   </div>
                   <div class="min-w-0">
-                    <span class="block text-[9px] uppercase font-bold text-slate-450">Transmisión</span>
-                    <span class="text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight" [title]="v.transmision">{{ v.transmision }}</span>
+                    <span class="block text-[10px] uppercase font-bold text-slate-500">Transmisión</span>
+                    <span class="text-sm sm:text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight" [title]="v.transmision">{{ v.transmision }}</span>
                   </div>
                 </div>
                 
@@ -222,8 +222,8 @@ import { extractYouTubeId, getYouTubeEmbedUrl, getYouTubeThumbnailUrl } from '..
                     </svg>
                   </div>
                   <div class="min-w-0">
-                    <span class="block text-[9px] uppercase font-bold text-slate-455">Ubicación</span>
-                    <span class="text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight" [title]="v.ubicacion">{{ v.ubicacion }}</span>
+                    <span class="block text-[10px] uppercase font-bold text-slate-500">Ubicación</span>
+                    <span class="text-sm sm:text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight" [title]="v.ubicacion">{{ v.ubicacion }}</span>
                   </div>
                 </div>
 
@@ -234,8 +234,8 @@ import { extractYouTubeId, getYouTubeEmbedUrl, getYouTubeThumbnailUrl } from '..
                       <span class="h-3.5 w-3.5 rounded-full border border-slate-300 dark:border-slate-600 shadow-2xs" [style.background-color]="getColorHex(v.color)"></span>
                     </div>
                     <div class="min-w-0">
-                      <span class="block text-[9px] uppercase font-bold text-slate-455">Color</span>
-                      <span class="text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight" [title]="v.color">{{ v.color }}</span>
+                      <span class="block text-[10px] uppercase font-bold text-slate-500">Color</span>
+                      <span class="text-sm sm:text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight" [title]="v.color">{{ v.color }}</span>
                     </div>
                   </div>
                 }
@@ -250,8 +250,8 @@ import { extractYouTubeId, getYouTubeEmbedUrl, getYouTubeThumbnailUrl } from '..
                       </svg>
                     </div>
                     <div class="min-w-0">
-                      <span class="block text-[9px] uppercase font-bold text-slate-455">Motor</span>
-                      <span class="text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight" [title]="v.motor">{{ v.motor }}</span>
+                      <span class="block text-[10px] uppercase font-bold text-slate-500">Motor</span>
+                      <span class="text-sm sm:text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight" [title]="v.motor">{{ v.motor }}</span>
                     </div>
                   </div>
                 }
@@ -266,8 +266,8 @@ import { extractYouTubeId, getYouTubeEmbedUrl, getYouTubeThumbnailUrl } from '..
                         </svg>
                       </div>
                       <div class="min-w-0">
-                        <span class="block text-[9px] uppercase font-bold text-slate-455">Cilindrada</span>
-                        <span class="text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight">{{ v.autoDetail.cilindrada }} cc</span>
+                        <span class="block text-[10px] uppercase font-bold text-slate-500">Cilindrada</span>
+                        <span class="text-sm sm:text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight">{{ v.autoDetail.cilindrada }} cc</span>
                       </div>
                     </div>
                   }
@@ -278,8 +278,8 @@ import { extractYouTubeId, getYouTubeEmbedUrl, getYouTubeThumbnailUrl } from '..
                       </svg>
                     </div>
                     <div class="min-w-0">
-                      <span class="block text-[9px] uppercase font-bold text-slate-455">Carrocería</span>
-                      <span class="text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight" [title]="v.autoDetail.carroceria">{{ v.autoDetail.carroceria }}</span>
+                      <span class="block text-[10px] uppercase font-bold text-slate-500">Carrocería</span>
+                      <span class="text-sm sm:text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight" [title]="v.autoDetail.carroceria">{{ v.autoDetail.carroceria }}</span>
                     </div>
                   </div>
                   <div [class]="specPillClass()">
@@ -289,8 +289,8 @@ import { extractYouTubeId, getYouTubeEmbedUrl, getYouTubeThumbnailUrl } from '..
                       </svg>
                     </div>
                     <div class="min-w-0">
-                      <span class="block text-[9px] uppercase font-bold text-slate-455">Capacidad</span>
-                      <span class="text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight">{{ v.autoDetail.pasajeros }} as. / {{ v.autoDetail.puertas }}p</span>
+                      <span class="block text-[10px] uppercase font-bold text-slate-500">Capacidad</span>
+                      <span class="text-sm sm:text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight">{{ v.autoDetail.pasajeros }} as. / {{ v.autoDetail.puertas }}p</span>
                     </div>
                   </div>
                   @if (v.autoDetail.autonomia) {
@@ -301,8 +301,8 @@ import { extractYouTubeId, getYouTubeEmbedUrl, getYouTubeThumbnailUrl } from '..
                         </svg>
                       </div>
                       <div class="min-w-0">
-                        <span class="block text-[9px] uppercase font-bold text-slate-455">Autonomía</span>
-                        <span class="text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight">{{ v.autoDetail.autonomia }} km</span>
+                        <span class="block text-[10px] uppercase font-bold text-slate-500">Autonomía</span>
+                        <span class="text-sm sm:text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight">{{ v.autoDetail.autonomia }} km</span>
                       </div>
                     </div>
                   }
@@ -314,8 +314,8 @@ import { extractYouTubeId, getYouTubeEmbedUrl, getYouTubeThumbnailUrl } from '..
                         </svg>
                       </div>
                       <div class="min-w-0">
-                        <span class="block text-[9px] uppercase font-bold text-slate-455">Batería</span>
-                        <span class="text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight">{{ v.autoDetail.tamanoBateria }} kWh</span>
+                        <span class="block text-[10px] uppercase font-bold text-slate-500">Batería</span>
+                        <span class="text-sm sm:text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight">{{ v.autoDetail.tamanoBateria }} kWh</span>
                       </div>
                     </div>
                   }
@@ -330,8 +330,8 @@ import { extractYouTubeId, getYouTubeEmbedUrl, getYouTubeThumbnailUrl } from '..
                       </svg>
                     </div>
                     <div class="min-w-0">
-                      <span class="block text-[9px] uppercase font-bold text-slate-455">Cilindrada</span>
-                      <span class="text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight">{{ v.motoDetail.cilindrada }} cc</span>
+                      <span class="block text-[10px] uppercase font-bold text-slate-500">Cilindrada</span>
+                      <span class="text-sm sm:text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight">{{ v.motoDetail.cilindrada }} cc</span>
                     </div>
                   </div>
                   <div [class]="specPillClass()">
@@ -341,8 +341,8 @@ import { extractYouTubeId, getYouTubeEmbedUrl, getYouTubeThumbnailUrl } from '..
                       </svg>
                     </div>
                     <div class="min-w-0">
-                      <span class="block text-[9px] uppercase font-bold text-slate-455">Tipo Moto</span>
-                      <span class="text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight" [title]="v.motoDetail.tipoMoto">{{ v.motoDetail.tipoMoto }}</span>
+                      <span class="block text-[10px] uppercase font-bold text-slate-500">Tipo Moto</span>
+                      <span class="text-sm sm:text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight" [title]="v.motoDetail.tipoMoto">{{ v.motoDetail.tipoMoto }}</span>
                     </div>
                   </div>
                   @if (v.motoDetail.autonomia) {
@@ -353,8 +353,8 @@ import { extractYouTubeId, getYouTubeEmbedUrl, getYouTubeThumbnailUrl } from '..
                         </svg>
                       </div>
                       <div class="min-w-0">
-                        <span class="block text-[9px] uppercase font-bold text-slate-455">Autonomía</span>
-                        <span class="text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight">{{ v.motoDetail.autonomia }} km</span>
+                        <span class="block text-[10px] uppercase font-bold text-slate-500">Autonomía</span>
+                        <span class="text-sm sm:text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight">{{ v.motoDetail.autonomia }} km</span>
                       </div>
                     </div>
                   }
@@ -366,8 +366,8 @@ import { extractYouTubeId, getYouTubeEmbedUrl, getYouTubeThumbnailUrl } from '..
                         </svg>
                       </div>
                       <div class="min-w-0">
-                        <span class="block text-[9px] uppercase font-bold text-slate-455">Batería</span>
-                        <span class="text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight">{{ v.motoDetail.tamanoBateria }} kWh</span>
+                        <span class="block text-[10px] uppercase font-bold text-slate-500">Batería</span>
+                        <span class="text-sm sm:text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight">{{ v.motoDetail.tamanoBateria }} kWh</span>
                       </div>
                     </div>
                   }
@@ -382,8 +382,8 @@ import { extractYouTubeId, getYouTubeEmbedUrl, getYouTubeThumbnailUrl } from '..
                       </svg>
                     </div>
                     <div class="min-w-0">
-                      <span class="block text-[9px] uppercase font-bold text-slate-455">Peso</span>
-                      <span class="text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight">{{ v.maquinariaDetail.pesoOperativo | number:'1.0-0' }} kg</span>
+                      <span class="block text-[10px] uppercase font-bold text-slate-500">Peso</span>
+                      <span class="text-sm sm:text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight">{{ v.maquinariaDetail.pesoOperativo | number:'1.0-0' }} kg</span>
                     </div>
                   </div>
                   <div [class]="specPillClass()">
@@ -393,8 +393,8 @@ import { extractYouTubeId, getYouTubeEmbedUrl, getYouTubeThumbnailUrl } from '..
                       </svg>
                     </div>
                     <div class="min-w-0">
-                      <span class="block text-[9px] uppercase font-bold text-slate-455">Uso</span>
-                      <span class="text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight">{{ v.maquinariaDetail.horasUso }} hrs</span>
+                      <span class="block text-[10px] uppercase font-bold text-slate-500">Uso</span>
+                      <span class="text-sm sm:text-xs font-semibold text-slate-900 dark:text-white truncate block leading-tight">{{ v.maquinariaDetail.horasUso }} hrs</span>
                     </div>
                   </div>
                 }
@@ -402,8 +402,8 @@ import { extractYouTubeId, getYouTubeEmbedUrl, getYouTubeThumbnailUrl } from '..
 
               <!-- Description -->
               <div class="mt-4">
-                <h3 class="text-xs font-bold uppercase tracking-wider" [class]="isEV() ? 'text-emerald-900 dark:text-emerald-205' : 'text-slate-950 dark:text-white'">Descripción del Vehículo</h3>
-                <p class="mt-1.5 text-xs leading-relaxed" [class]="isEV() ? 'text-emerald-900 dark:text-emerald-200' : 'text-slate-650 dark:text-slate-350'">{{ v.descripcion }}</p>
+                <h3 class="text-xs font-bold uppercase tracking-wider" [class]="isEV() ? 'text-emerald-900 dark:text-emerald-200' : 'text-slate-950 dark:text-white'">Descripción del Vehículo</h3>
+                <p class="mt-2 text-sm leading-relaxed" [class]="isEV() ? 'text-emerald-900 dark:text-emerald-200' : 'text-slate-700 dark:text-slate-300'">{{ v.descripcion }}</p>
               </div>
 
             </div>
@@ -465,7 +465,7 @@ import { extractYouTubeId, getYouTubeEmbedUrl, getYouTubeThumbnailUrl } from '..
             @if (formattedSpecs().length > 0) {
               <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                 @for (spec of formattedSpecs(); track spec.label) {
-                  <div class="flex items-center justify-between gap-2 text-xs text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/60 px-3.5 py-2.5 rounded-xl border border-slate-100 dark:border-slate-800">
+                  <div class="flex items-center justify-between gap-2 text-sm sm:text-xs text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/60 px-3.5 py-2.5 rounded-xl border border-slate-100 dark:border-slate-800">
                     <div class="flex items-center gap-2 min-w-0">
                       <span class="h-2 w-2 rounded-full shrink-0" [class]="isEV() ? 'bg-emerald-500' : 'bg-blue-500'"></span>
                       <span class="font-bold text-slate-900 dark:text-white truncate">{{ spec.label }}:</span>
@@ -684,7 +684,7 @@ export class DetailComponent implements OnInit {
 
   protected readonly priceBoxClass = computed(() => {
     if (this.isEV()) {
-      return 'bg-emerald-100/80 dark:bg-emerald-900/60 border border-emerald-250 dark:border-emerald-800';
+      return 'bg-emerald-100/80 dark:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800';
     }
     return 'bg-slate-100 dark:bg-slate-950/40';
   });

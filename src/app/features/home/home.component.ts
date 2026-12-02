@@ -7,7 +7,7 @@ import { VehicleCardComponent } from '../../shared/components/vehicle-card/vehic
 import { CarouselSlide } from '../../core/models/carousel.model';
 import { CommonModule } from '@angular/common';
 import { COMPANY_CONTACT, WHATSAPP_MESSAGES, openWhatsAppDirect, buildWhatsAppUrl } from '../../core/constants/company-contact.constant';
-import { SoldShowcaseData, SoldVehicleItem } from '../../core/models/sold-showcase.model';
+import { SoldShowcaseData } from '../../core/models/sold-showcase.model';
 
 const DEFAULT_HERO_SLIDES: CarouselSlide[] = [
   {
@@ -45,42 +45,42 @@ const DEFAULT_HERO_SLIDES: CarouselSlide[] = [
   imports: [RouterLink, ReactiveFormsModule, FormsModule, VehicleCardComponent, CommonModule],
   styles: [`
     @keyframes featuredSlideRight {
-      0% { transform: translateX(120px); opacity: 0; }
+      0% { transform: translateX(60px); opacity: 0; }
       40% { opacity: 1; }
       100% { transform: translateX(0); opacity: 1; }
     }
     .featured-card-animate {
-      animation: featuredSlideRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: featuredSlideRight 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
   `],
   template: `
-    <div class="fade-in">
+    <div class="fade-in bg-white text-slate-900 overflow-x-clip">
       
-      <!-- HERO CAROUSEL (Pantalla Completa) -->
-      <section class="relative bg-slate-950 text-white overflow-hidden h-[calc(100vh-80px)] min-h-[600px] w-full">
+      <!-- 1. HERO CAROUSEL (Conserva Azul Marino) -->
+      <section class="relative bg-[#0B172A] text-white overflow-hidden h-[500px] sm:h-[580px] lg:h-[calc(100vh-80px)] lg:min-h-[600px] w-full">
         
         @if (loadingSlides()) {
-          <div class="absolute inset-0 flex items-center justify-center bg-slate-950/60 z-30">
+          <div class="absolute inset-0 flex items-center justify-center bg-[#0B172A]/60 z-30">
             <span class="animate-spin h-8 w-8 border-3 border-blue-500 border-t-transparent rounded-full"></span>
           </div>
         }
 
-        <!-- Floating CTA de Captación Rápida "Vende tu Auto" (Esquina Superior Derecha) -->
-        <div class="absolute top-4 right-4 sm:top-6 sm:right-6 z-20">
+        <!-- Floating CTA de Captación Rápida (Solo Tablet/Desktop para no tapar el banner en celular) -->
+        <div class="hidden md:block absolute top-6 right-6 z-20">
           <button (click)="scrollToSellSection()" type="button"
-                  class="group flex items-center gap-3 rounded-2xl bg-slate-950/80 hover:bg-slate-900 backdrop-blur-md border border-emerald-500/40 hover:border-emerald-400 p-2 sm:p-2.5 pr-3.5 sm:pr-4 shadow-2xl shadow-black/70 hover:shadow-emerald-500/20 hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 cursor-pointer text-left">
-            <span class="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-500/30 text-lg group-hover:rotate-6 transition-transform">
+                  class="group flex items-center gap-3 rounded-2xl bg-[#0B172A]/85 hover:bg-[#0B172A] backdrop-blur-md border border-emerald-500/40 hover:border-emerald-400 p-2.5 pr-4 shadow-2xl shadow-black/70 hover:shadow-emerald-500/20 hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 cursor-pointer text-left">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-500/30 text-lg group-hover:rotate-6 transition-transform">
               🚗💰
             </span>
             <div>
               <div class="flex items-center gap-1.5">
-                <span class="text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-emerald-400">Tasación Inmediata</span>
+                <span class="text-[10px] font-black uppercase tracking-wider text-emerald-400">Tasación Inmediata</span>
                 <span class="flex h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping"></span>
               </div>
-              <p class="text-xs sm:text-sm font-extrabold text-white group-hover:text-emerald-300 transition-colors leading-tight">
+              <p class="text-sm font-extrabold text-white group-hover:text-emerald-300 transition-colors leading-tight">
                 ¿Quieres vender tu auto?
               </p>
-              <span class="text-[10px] text-slate-300 flex items-center gap-1 mt-0.5">
+              <span class="text-[11px] text-slate-300 flex items-center gap-1 mt-0.5">
                 Véndelo con nosotros aquí
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 text-emerald-400 group-hover:translate-y-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
@@ -94,22 +94,22 @@ const DEFAULT_HERO_SLIDES: CarouselSlide[] = [
         @for (slide of slides(); track slide.id) {
           <div class="absolute inset-0 transition-opacity duration-700 ease-in-out z-0"
                [class.opacity-100]="activeSlide() === $index"
-               [class.opacity-0]="activeSlide() !== $index">
+               [class.opacity-0]="activeSlide() !== $index"
+               [class.pointer-events-none]="activeSlide() !== $index">
             
-            <!-- Fotografía de Fondo (Clara y Nítida sin Opacar) -->
             <img [src]="slide.image" class="h-full w-full object-cover" [alt]="slide.title" />
             
-            <!-- Degradado Sutil de Fondo (Solo en la base) -->
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
+            <!-- Degradado azul marino elegante en la base -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0B172A]/90 via-[#0B172A]/35 to-[#0B172A]/15"></div>
             
-            <!-- Slide Content Box (Compacto, Flotante y No Invasivo) -->
+            <!-- Slide Content Box -->
             <div class="absolute inset-x-0 bottom-0 z-10 pb-12 sm:pb-14">
               <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full flex"
                    [class.justify-start]="!slide.alineacion || slide.alineacion === 'izquierda'"
                    [class.justify-center]="slide.alineacion === 'centro'"
                    [class.justify-end]="slide.alineacion === 'derecho'">
                 
-                <div class="max-w-sm sm:max-w-md bg-slate-950/60 backdrop-blur-md border border-white/15 p-5 rounded-lg shadow-xl transition-all duration-500"
+                <div class="w-full sm:max-w-lg bg-[#0B172A]/75 backdrop-blur-md border border-white/15 p-5 sm:p-6 rounded-2xl shadow-xl transition-all duration-500"
                      [class.text-left]="!slide.alineacion || slide.alineacion === 'izquierda'"
                      [class.text-center]="slide.alineacion === 'centro'"
                      [class.text-right]="slide.alineacion === 'derecho'"
@@ -123,34 +123,34 @@ const DEFAULT_HERO_SLIDES: CarouselSlide[] = [
                        [class.justify-start]="!slide.alineacion || slide.alineacion === 'izquierda'"
                        [class.justify-center]="slide.alineacion === 'centro'"
                        [class.justify-end]="slide.alineacion === 'derecho'">
-                    <span class="inline-flex items-center gap-1.5 rounded-md bg-gray-600 px-2.5 py-0.5 text-[10px] font-bold text-white uppercase tracking-wider shadow-sm">
+                    <span class="inline-flex items-center gap-1.5 rounded-md bg-blue-600/90 px-3 py-1 text-xs font-bold text-white uppercase tracking-wider shadow-sm">
                       {{ slide.badge }}
                     </span>
                   </div>
 
                   <!-- Title -->
-                  <h1 class="mt-2 font-heading text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-snug drop-shadow-sm">
+                  <h1 class="mt-2.5 font-heading text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight drop-shadow-sm">
                     {{ slide.title }}
                   </h1>
 
                   <!-- Description -->
-                  <p class="mt-1.5 text-xs text-slate-200 leading-relaxed font-normal line-clamp-2">
+                  <p class="mt-2 text-sm text-slate-200 leading-relaxed font-normal line-clamp-3 sm:line-clamp-2">
                     {{ slide.description }}
                   </p>
 
                   <!-- Actions inside slide -->
-                  <div class="mt-3.5 flex flex-wrap items-center gap-2"
+                  <div class="mt-4 flex flex-wrap items-center gap-2.5"
                        [class.justify-start]="!slide.alineacion || slide.alineacion === 'izquierda'"
                        [class.justify-center]="slide.alineacion === 'centro'"
                        [class.justify-end]="slide.alineacion === 'derecho'">
                     <a [routerLink]="slide.link || '/catalogo'"
-                       class="inline-flex items-center justify-center rounded-lg bg-blue-600 hover:bg-blue-500 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition-colors">
+                       class="inline-flex items-center justify-center rounded-xl bg-blue-600 hover:bg-blue-500 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors">
                       Ver Catálogo
                     </a>
                     <button (click)="scrollToSellSection()" type="button"
-                            class="inline-flex items-center gap-1.5 rounded-lg bg-white/10 hover:bg-emerald-600/80 border border-white/20 hover:border-emerald-500 px-3 py-1.5 text-xs font-bold text-white transition-all cursor-pointer">
+                            class="inline-flex items-center gap-1.5 rounded-xl bg-white/15 hover:bg-emerald-600/90 border border-white/25 hover:border-emerald-500 px-4 py-2.5 text-sm font-bold text-white transition-all cursor-pointer">
                       <span>Vender mi Auto</span>
-                      <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
                       </svg>
                     </button>
@@ -163,16 +163,17 @@ const DEFAULT_HERO_SLIDES: CarouselSlide[] = [
           </div>
         }
 
-        <!-- Carousel Indicators (Navegación minimalista) -->
+        <!-- Carousel Indicators -->
         @if (slides().length > 1) {
-          <div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-2 p-1 rounded-full bg-slate-950/40 backdrop-blur-sm border border-white/10">
+          <div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-2 p-1.5 rounded-full bg-[#0B172A]/60 backdrop-blur-sm border border-white/15">
             @for (slide of slides(); track slide.id) {
               <button (click)="setSlide($index)" 
-                      class="h-1.5 rounded-full transition-all duration-300 focus:outline-none"
-                      [class.w-6]="activeSlide() === $index"
+                      class="h-2 rounded-full transition-all duration-300 focus:outline-none cursor-pointer"
+                      [class.w-7]="activeSlide() === $index"
                       [class.bg-blue-500]="activeSlide() === $index"
                       [class.w-2]="activeSlide() !== $index"
-                      [class.bg-white/40]="activeSlide() !== $index">
+                      [class.bg-white/40]="activeSlide() !== $index"
+                      aria-label="Cambiar diapositiva">
               </button>
             }
           </div>
@@ -180,13 +181,13 @@ const DEFAULT_HERO_SLIDES: CarouselSlide[] = [
 
         <!-- Carousel Navigation Arrows -->
         @if (slides().length > 1) {
-          <button (click)="prevSlide()" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 p-2 rounded-xl bg-slate-950/30 hover:bg-slate-950/60 backdrop-blur-sm border border-white/10 text-white focus:outline-none hidden sm:flex items-center justify-center transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <button (click)="prevSlide()" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-xl bg-[#0B172A]/50 hover:bg-[#0B172A]/80 backdrop-blur-sm border border-white/15 text-white focus:outline-none hidden sm:flex items-center justify-center transition-colors cursor-pointer" aria-label="Anterior">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
             </svg>
           </button>
-          <button (click)="nextSlide()" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 p-2 rounded-xl bg-slate-950/30 hover:bg-slate-950/60 backdrop-blur-sm border border-white/10 text-white focus:outline-none hidden sm:flex items-center justify-center transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <button (click)="nextSlide()" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-xl bg-[#0B172A]/50 hover:bg-[#0B172A]/80 backdrop-blur-sm border border-white/15 text-white focus:outline-none hidden sm:flex items-center justify-center transition-colors cursor-pointer" aria-label="Siguiente">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
             </svg>
           </button>
@@ -194,147 +195,137 @@ const DEFAULT_HERO_SLIDES: CarouselSlide[] = [
 
       </section>
 
-      <!-- Category Navigation Grid -->
-      <section class="relative bg-slate-950 py-20 overflow-hidden border-t border-slate-900">
-        <!-- Subtle ambient radial lighting -->
-        <div class="absolute inset-0 pointer-events-none opacity-20">
-          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[900px] rounded-full bg-blue-600/20 blur-[130px]"></div>
-        </div>
-
+      <!-- 2. CATEGORY NAVIGATION GRID (Fondo Blanco Limpio) -->
+      <section class="relative bg-white py-14 sm:py-20 overflow-hidden">
         <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div class="text-center max-w-2xl mx-auto">
-            <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-500/10 px-3.5 py-1 text-xs font-bold text-blue-400 ring-1 ring-blue-500/20 uppercase tracking-wider">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3.5 py-1 text-xs font-bold text-blue-700 ring-1 ring-blue-600/20 uppercase tracking-wider">
               Explora por Categorías
             </span>
-            <h2 class="font-heading text-3xl font-extrabold tracking-tight text-white sm:text-4xl mt-3">¿Qué estás buscando hoy?</h2>
-            <p class="mt-3 text-sm text-slate-400">Explora nuestro stock completo segmentado por tipo de vehículo</p>
+            <h2 class="font-heading text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl mt-3">¿Qué estás buscando hoy?</h2>
+            <p class="mt-3 text-base text-slate-600">Explora nuestro stock completo segmentado por tipo de vehículo</p>
           </div>
 
-          <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="mt-10 sm:mt-12 grid grid-cols-1 gap-5 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
           
-          <!-- 1. Autos y Camionetas -->
-          <a routerLink="/catalogo/autos"
-             class="group relative flex h-72 flex-col justify-end overflow-hidden rounded-3xl bg-slate-900 p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-            <div class="absolute inset-0 z-0">
-              <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=600" 
-                   class="h-full w-full object-cover opacity-60 transition-transform duration-500 group-hover:scale-105" alt="Categoría Autos y Camionetas" />
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
-            </div>
-            <div class="relative z-10 text-white">
-              <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-blue-400 mb-1">Combustión & Familiar</span>
-              <h3 class="font-heading text-2xl font-bold">Autos y Camionetas</h3>
-              <p class="mt-1 text-xs text-slate-300">Sedanes, SUV, Pick-ups y vehículos familiares seleccionados.</p>
-            </div>
-          </a>
+            <!-- 1. Autos y Camionetas -->
+            <a routerLink="/catalogo/autos"
+               class="group relative flex h-60 sm:h-72 flex-col justify-end overflow-hidden rounded-2xl sm:rounded-3xl bg-[#0B172A] p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+              <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=600" 
+                     class="h-full w-full object-cover opacity-70 transition-transform duration-500 group-hover:scale-105" alt="Categoría Autos y Camionetas" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0B172A] via-[#0B172A]/40 to-transparent"></div>
+              </div>
+              <div class="relative z-10 text-white">
+                <span class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-blue-300 mb-1">Combustión & Familiar</span>
+                <h3 class="font-heading text-2xl font-bold">Autos y Camionetas</h3>
+                <p class="mt-1 text-sm text-slate-200">Sedanes, SUV, Pick-ups y vehículos familiares seleccionados.</p>
+              </div>
+            </a>
 
-          <!-- 2. Autos de Gama Alta (NUEVO) -->
-          <a routerLink="/catalogo/gama-alta"
-             class="group relative flex h-72 flex-col justify-end overflow-hidden rounded-3xl bg-slate-900 p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl border border-amber-500/30">
-            <div class="absolute inset-0 z-0">
-              <img src="/categories/gama-alta.jpg" 
-                   class="h-full w-full object-cover opacity-65 transition-transform duration-500 group-hover:scale-105" alt="Categoría Autos de Gama Alta" />
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
-            </div>
-            <div class="relative z-10 text-white">
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 backdrop-blur-sm px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-300 border border-amber-400/30 mb-1.5">
-                ⭐ Exclusivos & Deportivos
-              </span>
-              <h3 class="font-heading text-2xl font-bold text-white flex items-center gap-2">
-                Autos de Gama Alta
-              </h3>
-              <p class="mt-1 text-xs text-slate-200">Marcas premium, coupés de lujo, deportivos y superautos.</p>
-            </div>
-          </a>
+            <!-- 2. Autos de Gama Alta -->
+            <a routerLink="/catalogo/gama-alta"
+               class="group relative flex h-60 sm:h-72 flex-col justify-end overflow-hidden rounded-2xl sm:rounded-3xl bg-[#0B172A] p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl border border-amber-500/40">
+              <div class="absolute inset-0 z-0">
+                <img src="/categories/gama-alta.jpg" 
+                     class="h-full w-full object-cover opacity-70 transition-transform duration-500 group-hover:scale-105" alt="Categoría Autos de Gama Alta" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0B172A] via-[#0B172A]/45 to-transparent"></div>
+              </div>
+              <div class="relative z-10 text-white">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 backdrop-blur-sm px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wider text-amber-300 border border-amber-400/30 mb-1.5">
+                  ⭐ Exclusivos & Deportivos
+                </span>
+                <h3 class="font-heading text-2xl font-bold text-white flex items-center gap-2">
+                  Autos de Gama Alta
+                </h3>
+                <p class="mt-1 text-sm text-slate-200">Marcas premium, coupés de lujo, deportivos y superautos.</p>
+              </div>
+            </a>
 
-          <!-- 3. Autos Eléctricos -->
-          <a routerLink="/catalogo/autos-electricos"
-             class="group relative flex h-72 flex-col justify-end overflow-hidden rounded-3xl bg-slate-900 p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-            <div class="absolute inset-0 z-0">
-              <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&q=80&w=600" 
-                   class="h-full w-full object-cover opacity-60 transition-transform duration-500 group-hover:scale-105" alt="Categoría Autos Eléctricos" />
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
-            </div>
-            <div class="relative z-10 text-white">
-              <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Cero Emisiones</span>
-              <h3 class="font-heading text-2xl font-bold flex items-center gap-2">
-                Autos Eléctricos
-                <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              </h3>
-              <p class="mt-1 text-xs text-slate-300">Vehículos 100% eléctricos, híbridos y de tecnología limpia.</p>
-            </div>
-          </a>
+            <!-- 3. Autos Eléctricos -->
+            <a routerLink="/catalogo/autos-electricos"
+               class="group relative flex h-60 sm:h-72 flex-col justify-end overflow-hidden rounded-2xl sm:rounded-3xl bg-[#0B172A] p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+              <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&q=80&w=600" 
+                     class="h-full w-full object-cover opacity-70 transition-transform duration-500 group-hover:scale-105" alt="Categoría Autos Eléctricos" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0B172A] via-[#0B172A]/40 to-transparent"></div>
+              </div>
+              <div class="relative z-10 text-white">
+                <span class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-emerald-300 mb-1">Cero Emisiones</span>
+                <h3 class="font-heading text-2xl font-bold flex items-center gap-2">
+                  Autos Eléctricos
+                  <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                </h3>
+                <p class="mt-1 text-sm text-slate-200">Vehículos 100% eléctricos, híbridos y de tecnología limpia.</p>
+              </div>
+            </a>
 
-          <!-- 4. Motocicletas -->
-          <a routerLink="/catalogo/motos"
-             class="group relative flex h-72 flex-col justify-end overflow-hidden rounded-3xl bg-slate-900 p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-            <div class="absolute inset-0 z-0">
-              <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&q=80&w=600" 
-                   class="h-full w-full object-cover opacity-60 transition-transform duration-500 group-hover:scale-105" alt="Categoría Motos" />
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
-            </div>
-            <div class="relative z-10 text-white">
-              <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-blue-400 mb-1">Dos Ruedas</span>
-              <h3 class="font-heading text-2xl font-bold">Motocicletas</h3>
-              <p class="mt-1 text-xs text-slate-300">Deportivas, doble propósito, urbanas y eléctricas.</p>
-            </div>
-          </a>
+            <!-- 4. Motocicletas -->
+            <a routerLink="/catalogo/motos"
+               class="group relative flex h-60 sm:h-72 flex-col justify-end overflow-hidden rounded-2xl sm:rounded-3xl bg-[#0B172A] p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+              <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&q=80&w=600" 
+                     class="h-full w-full object-cover opacity-70 transition-transform duration-500 group-hover:scale-105" alt="Categoría Motos" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0B172A] via-[#0B172A]/40 to-transparent"></div>
+              </div>
+              <div class="relative z-10 text-white">
+                <span class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-blue-300 mb-1">Dos Ruedas</span>
+                <h3 class="font-heading text-2xl font-bold">Motocicletas</h3>
+                <p class="mt-1 text-sm text-slate-200">Deportivas, doble propósito, urbanas y eléctricas.</p>
+              </div>
+            </a>
 
-          <!-- 5. Transporte Pesado -->
-          <a routerLink="/catalogo/transporte-pesado"
-             class="group relative flex h-72 flex-col justify-end overflow-hidden rounded-3xl bg-slate-900 p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-            <div class="absolute inset-0 z-0">
-              <img src="/categories/transporte-pesado.jpg" 
-                   class="h-full w-full object-cover opacity-60 transition-transform duration-500 group-hover:scale-105" alt="Categoría Transporte Pesado" />
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
-            </div>
-            <div class="relative z-10 text-white">
-              <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-blue-400 mb-1">Logística & Carga</span>
-              <h3 class="font-heading text-2xl font-bold">Transporte Pesado</h3>
-              <p class="mt-1 text-xs text-slate-300">Camiones de carga, tractocamiones, volquetas y chasis.</p>
-            </div>
-          </a>
+            <!-- 5. Transporte Pesado -->
+            <a routerLink="/catalogo/transporte-pesado"
+               class="group relative flex h-60 sm:h-72 flex-col justify-end overflow-hidden rounded-2xl sm:rounded-3xl bg-[#0B172A] p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+              <div class="absolute inset-0 z-0">
+                <img src="/categories/transporte-pesado.jpg" 
+                     class="h-full w-full object-cover opacity-70 transition-transform duration-500 group-hover:scale-105" alt="Categoría Transporte Pesado" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0B172A] via-[#0B172A]/40 to-transparent"></div>
+              </div>
+              <div class="relative z-10 text-white">
+                <span class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-blue-300 mb-1">Logística & Carga</span>
+                <h3 class="font-heading text-2xl font-bold">Transporte Pesado</h3>
+                <p class="mt-1 text-sm text-slate-200">Camiones de carga, tractocamiones, volquetas y chasis.</p>
+              </div>
+            </a>
 
-          <!-- 6. Servicio de Taller y Repuestos (BenziMotor) -->
-          <a routerLink="/taller-postventa"
-             class="group relative flex h-72 flex-col justify-end overflow-hidden rounded-3xl bg-slate-900 p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl border border-amber-500/40">
-            <div class="absolute inset-0 z-0">
-              <img src="/categories/taller-postventa.jpg" 
-                   class="h-full w-full object-cover opacity-65 transition-transform duration-500 group-hover:scale-105" alt="BenziMotor Taller y Repuestos" />
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
-            </div>
-            <div class="relative z-10 text-white">
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 backdrop-blur-sm px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-300 border border-amber-400/30 mb-1.5">
-                🔧 BenziMotor
-              </span>
-              <h3 class="font-heading text-2xl font-bold text-white flex items-center justify-between">
-                <span>Taller & Repuestos</span>
-                <span class="text-xs bg-amber-400 text-slate-950 font-bold px-2.5 py-0.5 rounded-full">Cotizar</span>
-              </h3>
-              <p class="mt-1 text-xs text-slate-200">Venta de repuestos para vehículos y servicio técnico especializado.</p>
-            </div>
-          </a>
+            <!-- 6. Servicio de Taller y Repuestos (BenziMotor) -->
+            <a routerLink="/taller-postventa"
+               class="group relative flex h-60 sm:h-72 flex-col justify-end overflow-hidden rounded-2xl sm:rounded-3xl bg-[#0B172A] p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl border border-amber-500/40">
+              <div class="absolute inset-0 z-0">
+                <img src="/categories/taller-postventa.jpg" 
+                     class="h-full w-full object-cover opacity-70 transition-transform duration-500 group-hover:scale-105" alt="BenziMotor Taller y Repuestos" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0B172A] via-[#0B172A]/45 to-transparent"></div>
+              </div>
+              <div class="relative z-10 text-white">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 backdrop-blur-sm px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wider text-amber-300 border border-amber-400/30 mb-1.5">
+                  🔧 BenziMotor
+                </span>
+                <h3 class="font-heading text-2xl font-bold text-white flex items-center justify-between gap-2">
+                  <span>Taller & Repuestos</span>
+                  <span class="text-xs bg-amber-400 text-slate-950 font-bold px-3 py-1 rounded-full shrink-0">Cotizar</span>
+                </h3>
+                <p class="mt-1 text-sm text-slate-200">Venta de repuestos para vehículos y servicio técnico especializado.</p>
+              </div>
+            </a>
 
           </div>
         </div>
       </section>
 
-      <!-- Featured Vehicles Slideshow Carousel (DARK STUDIO STAGE) -->
-      <section class="relative bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 py-20 border-t border-slate-800/80 overflow-hidden">
-        <!-- Ambient Stage Glow -->
-        <div class="absolute inset-0 pointer-events-none opacity-20">
-          <div class="absolute top-1/3 left-1/2 -translate-x-1/2 h-80 w-[700px] rounded-full bg-blue-500/15 blur-[120px]"></div>
-        </div>
-
+      <!-- 3. FEATURED VEHICLES SLIDESHOW CAROUSEL (Fondo Blanco / Gris Muy Suave) -->
+      <section class="relative bg-slate-50/70 py-14 sm:py-20 border-t border-slate-200/70 overflow-hidden">
         <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div class="flex flex-col sm:flex-row items-start sm:items-end justify-between border-b border-slate-800 pb-5">
+          <div class="flex flex-col sm:flex-row items-start sm:items-end justify-between border-b border-slate-200 pb-5 gap-4">
             <div>
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-500/10 px-3.5 py-1 text-xs font-bold text-blue-400 ring-1 ring-blue-500/20 uppercase tracking-wider">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3.5 py-1 text-xs font-bold text-blue-700 ring-1 ring-blue-600/20 uppercase tracking-wider">
                 Modelos Recomendados
               </span>
-              <h2 class="font-heading text-3xl font-extrabold tracking-tight text-white mt-2">Vehículos Destacados</h2>
-              <p class="mt-1 text-sm text-slate-400">Nuestras recomendaciones exclusivas para ti esta semana</p>
+              <h2 class="font-heading text-3xl font-extrabold tracking-tight text-slate-900 mt-2">Vehículos Destacados</h2>
+              <p class="mt-1 text-base text-slate-600">Nuestras recomendaciones exclusivas para ti esta semana</p>
             </div>
-            <a routerLink="/catalogo" class="mt-4 sm:mt-0 inline-flex items-center gap-1 text-sm font-bold text-blue-400 hover:text-blue-300 transition-colors">
+            <a routerLink="/catalogo" class="inline-flex items-center gap-1.5 text-sm font-bold text-blue-600 hover:text-blue-700 transition-colors">
               Ver catálogo completo
               <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -342,35 +333,37 @@ const DEFAULT_HERO_SLIDES: CarouselSlide[] = [
             </a>
           </div>
 
-          <!-- Slideshow Carousel Container (4 vehicles side-by-side) -->
-          <div class="mt-10 relative flex justify-center items-center w-full px-6 md:px-10 overflow-hidden">
+          <!-- Slideshow Carousel Container -->
+          <div class="mt-8 sm:mt-10 relative flex justify-center items-center w-full sm:px-10">
             
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 w-full max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 w-full">
               @for (item of visibleFeaturedVehicles(); track item.trackKey) {
-                <div class="w-full transform hover:-translate-y-1 transition-transform duration-300 featured-card-animate"
-                     [style.animation-delay]="($index * 0.12) + 's'"
+                <div class="w-full featured-card-animate"
+                     [style.animation-delay]="($index * 0.1) + 's'"
                      [class.hidden]="$index > 0"
                      [class.sm:block]="$index === 1"
                      [class.lg:block]="$index >= 2">
                   <app-vehicle-card [vehicle]="item.vehicle"></app-vehicle-card>
                 </div>
               } @empty {
-                <div class="col-span-full py-12 text-center text-slate-400">
+                <div class="col-span-full py-12 text-center text-slate-500 text-base">
                   Cargando recomendaciones premium...
                 </div>
               }
             </div>
 
-            <!-- Navigation Buttons (Prev / Next) -->
-            @if (featuredVehicles().length > 4) {
+            <!-- Navigation Buttons (Desktop/Tablet) -->
+            @if (featuredVehicles().length > 1) {
               <button (click)="prevFeaturedSlide()" 
-                      class="absolute left-[-20px] sm:left-[-10px] md:left-0 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-slate-800/90 text-white shadow-xl border border-slate-700/80 hover:bg-slate-700 focus:outline-none flex items-center justify-center transition-all cursor-pointer">
+                      class="hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-white text-slate-800 shadow-lg border border-slate-200 hover:bg-slate-50 focus:outline-none items-center justify-center transition-all cursor-pointer"
+                      aria-label="Anterior destacado">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                 </svg>
               </button>
               <button (click)="nextFeaturedSlide()" 
-                      class="absolute right-[-20px] sm:right-[-10px] md:right-0 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-slate-800/90 text-white shadow-xl border border-slate-700/80 hover:bg-slate-700 focus:outline-none flex items-center justify-center transition-all cursor-pointer">
+                      class="hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-white text-slate-800 shadow-lg border border-slate-200 hover:bg-slate-50 focus:outline-none items-center justify-center transition-all cursor-pointer"
+                      aria-label="Siguiente destacado">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                 </svg>
@@ -379,37 +372,50 @@ const DEFAULT_HERO_SLIDES: CarouselSlide[] = [
 
           </div>
 
-          <!-- Carousel Dots Indicators -->
-          @if (featuredVehicles().length > 4) {
-            <div class="mt-8 flex justify-center gap-2">
-              @for (vehicle of featuredVehicles(); track vehicle.id) {
-                <button (click)="setFeaturedSlide($index)" 
-                        class="h-1.5 rounded-full transition-all duration-300 focus:outline-none cursor-pointer"
-                        [class.w-6]="activeFeaturedSlide() === $index"
-                        [class.bg-blue-500]="activeFeaturedSlide() === $index"
-                        [class.w-2]="activeFeaturedSlide() !== $index"
-                        [class.bg-white/20]="activeFeaturedSlide() !== $index">
-                </button>
-              }
+          <!-- Mobile Prev/Next + Dots Indicators -->
+          @if (featuredVehicles().length > 1) {
+            <div class="mt-7 flex items-center justify-center gap-4">
+              <button (click)="prevFeaturedSlide()"
+                      class="sm:hidden p-2.5 rounded-xl bg-white text-slate-800 shadow-sm border border-slate-200 active:scale-95"
+                      aria-label="Anterior vehículo">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+
+              <div class="flex justify-center gap-2">
+                @for (vehicle of featuredVehicles(); track vehicle.id) {
+                  <button (click)="setFeaturedSlide($index)" 
+                          class="h-2 rounded-full transition-all duration-300 focus:outline-none cursor-pointer"
+                          [class.w-7]="activeFeaturedSlide() === $index"
+                          [class.bg-blue-600]="activeFeaturedSlide() === $index"
+                          [class.w-2]="activeFeaturedSlide() !== $index"
+                          [class.bg-slate-300]="activeFeaturedSlide() !== $index"
+                          aria-label="Ir al destacado">
+                  </button>
+                }
+              </div>
+
+              <button (click)="nextFeaturedSlide()"
+                      class="sm:hidden p-2.5 rounded-xl bg-white text-slate-800 shadow-sm border border-slate-200 active:scale-95"
+                      aria-label="Siguiente vehículo">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
             </div>
           }
 
         </div>
       </section>
 
-      <!-- TRUST & SOLD VEHICLES SHOWCASE (MARKETING DE CONFIANZA & RESULTADOS) -->
-      <section class="relative bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-white py-20 overflow-hidden border-t border-slate-800/80">
-        <!-- Background subtle glow & decor -->
-        <div class="absolute inset-0 pointer-events-none opacity-20">
-          <div class="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-blue-600/30 blur-3xl"></div>
-          <div class="absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-emerald-500/25 blur-3xl"></div>
-        </div>
-
+      <!-- 4. TRUST & SOLD VEHICLES SHOWCASE (Fondo Blanco Limpio) -->
+      <section class="relative bg-white text-slate-900 py-14 sm:py-20 overflow-hidden border-t border-slate-200/70">
         <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           
           <!-- Header de Sección -->
           <div class="text-center max-w-3xl mx-auto space-y-3">
-            <span class="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-4 py-1.5 text-xs font-black uppercase tracking-wider text-emerald-400 border border-emerald-500/25">
+            <span class="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-4 py-1.5 text-xs font-black uppercase tracking-wider text-emerald-700 border border-emerald-200">
               <span class="relative flex h-2 w-2">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -417,96 +423,95 @@ const DEFAULT_HERO_SLIDES: CarouselSlide[] = [
               Resultados Verificados · Concesionaria Oficial
             </span>
 
-            <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
-              Más de <span class="text-emerald-400">+{{ totalSoldCount() }} Vehículos</span> Vendidos y Entregados
+            <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 leading-tight">
+              Más de <span class="text-emerald-600">+{{ totalSoldCount() }} Vehículos</span> Vendidos y Entregados
             </h2>
 
-            <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
               Transparencia legal, tasación justa y la mayor velocidad de venta. Descubre por qué cientos de familias e inversionistas confían en nuestra gestión comercial.
             </p>
           </div>
 
-          <!-- 4 Métricas de Impacto (Contadores en Banda) -->
-          <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <!-- 4 Métricas de Impacto -->
+          <div class="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             
-            <div class="rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-6 backdrop-blur-md shadow-lg hover:border-emerald-500/40 transition-colors">
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6 shadow-xs hover:border-emerald-300 transition-colors">
               <div class="flex items-center justify-between">
-                <span class="text-3xl sm:text-4xl lg:text-5xl font-black text-emerald-400 tracking-tight">
+                <span class="text-3xl sm:text-4xl font-black text-emerald-600 tracking-tight">
                   +{{ totalSoldCount() }}
                 </span>
-                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300 text-xl">
+                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 text-xl">
                   🚗
                 </span>
               </div>
-              <h3 class="mt-3 text-sm font-bold text-white uppercase tracking-wider">Unidades Entregadas</h3>
-              <p class="mt-1 text-xs text-slate-400">100% transferencias notariales concluidas y clientes satisfechos.</p>
+              <h3 class="mt-3 text-sm font-bold text-slate-900 uppercase tracking-wider">Unidades Entregadas</h3>
+              <p class="mt-1 text-sm text-slate-600">100% transferencias notariales concluidas y clientes satisfechos.</p>
             </div>
 
-            <div class="rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-6 backdrop-blur-md shadow-lg hover:border-blue-500/40 transition-colors">
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6 shadow-xs hover:border-blue-300 transition-colors">
               <div class="flex items-center justify-between">
-                <span class="text-3xl sm:text-4xl lg:text-5xl font-black text-blue-400 tracking-tight">
+                <span class="text-3xl sm:text-4xl font-black text-blue-600 tracking-tight">
                   100%
                 </span>
-                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/20 text-blue-300 text-xl">
+                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-blue-700 text-xl">
                   🛡️
                 </span>
               </div>
-              <h3 class="mt-3 text-sm font-bold text-white uppercase tracking-wider">Seguridad Legal</h3>
-              <p class="mt-1 text-xs text-slate-400">Cero prendas, gravámenes ni multas pendientes garantizados.</p>
+              <h3 class="mt-3 text-sm font-bold text-slate-900 uppercase tracking-wider">Seguridad Legal</h3>
+              <p class="mt-1 text-sm text-slate-600">Cero prendas, gravámenes ni multas pendientes garantizados.</p>
             </div>
 
-            <div class="rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-6 backdrop-blur-md shadow-lg hover:border-amber-500/40 transition-colors">
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6 shadow-xs hover:border-amber-300 transition-colors">
               <div class="flex items-center justify-between">
-                <span class="text-3xl sm:text-4xl lg:text-5xl font-black text-amber-400 tracking-tight">
+                <span class="text-3xl sm:text-4xl font-black text-amber-600 tracking-tight">
                   48h
                 </span>
-                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/20 text-amber-300 text-xl">
+                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-100 text-amber-700 text-xl">
                   ⚡
                 </span>
               </div>
-              <h3 class="mt-3 text-sm font-bold text-white uppercase tracking-wider">Promedio de Cierre</h3>
-              <p class="mt-1 text-xs text-slate-400">Máxima liquidez y rotación comercial de autos en consignación.</p>
+              <h3 class="mt-3 text-sm font-bold text-slate-900 uppercase tracking-wider">Promedio de Cierre</h3>
+              <p class="mt-1 text-sm text-slate-600">Máxima liquidez y rotación comercial de autos en consignación.</p>
             </div>
 
-            <div class="rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-6 backdrop-blur-md shadow-lg hover:border-purple-500/40 transition-colors">
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6 shadow-xs hover:border-purple-300 transition-colors">
               <div class="flex items-center justify-between">
-                <span class="text-3xl sm:text-4xl lg:text-5xl font-black text-purple-400 tracking-tight">
+                <span class="text-3xl sm:text-4xl font-black text-purple-600 tracking-tight">
                   4.9★
                 </span>
-                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-500/20 text-purple-300 text-xl">
+                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-purple-100 text-purple-700 text-xl">
                   ⭐
                 </span>
               </div>
-              <h3 class="mt-3 text-sm font-bold text-white uppercase tracking-wider">Calificación Cliente</h3>
-              <p class="mt-1 text-xs text-slate-400">Evaluaciones 5 estrellas por trato directo y cumplimiento.</p>
+              <h3 class="mt-3 text-sm font-bold text-slate-900 uppercase tracking-wider">Calificación Cliente</h3>
+              <p class="mt-1 text-sm text-slate-600">Evaluaciones 5 estrellas por trato directo y cumplimiento.</p>
             </div>
 
           </div>
 
-          <!-- Muro / Carrusel Visual de Vehículos Vendidos -->
-          <div class="mt-14">
-            <div class="flex items-center justify-between pb-4 border-b border-white/10">
+          <!-- Galería Visual de Vehículos Vendidos -->
+          <div class="mt-12 sm:mt-14">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-200 gap-3">
               <div>
-                <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                <h3 class="text-xl sm:text-2xl font-bold text-slate-900 flex flex-wrap items-center gap-2">
                   <span>Galería de Entregas Recientes</span>
-                  <span class="rounded-full bg-emerald-500/20 text-emerald-400 text-xs px-2.5 py-0.5 font-bold">Verificadas</span>
+                  <span class="rounded-full bg-emerald-100 text-emerald-700 text-xs px-2.5 py-0.5 font-bold">Verificadas</span>
                 </h3>
-                <p class="text-xs text-slate-400 mt-0.5">Vehículos recientemente entregados a sus nuevos propietarios</p>
+                <p class="text-sm text-slate-500 mt-0.5">Vehículos recientemente entregados a sus nuevos propietarios</p>
               </div>
 
-              <!-- Flechas de navegación -->
               @if (soldVehicles().length > 3) {
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 shrink-0">
                   <button (click)="prevSoldSlide()" 
-                          class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
-                          title="Anterior entrega">
+                          class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 transition-colors cursor-pointer"
+                          title="Anterior entrega" aria-label="Anterior entrega">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                     </svg>
                   </button>
                   <button (click)="nextSoldSlide()" 
-                          class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
-                          title="Siguiente entrega">
+                          class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 transition-colors cursor-pointer"
+                          title="Siguiente entrega" aria-label="Siguiente entrega">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                     </svg>
@@ -518,17 +523,16 @@ const DEFAULT_HERO_SLIDES: CarouselSlide[] = [
             <!-- Grid de Tarjetas de Entregas -->
             <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
               @for (item of visibleSoldVehicles(); track item.id) {
-                <div class="group relative overflow-hidden rounded-3xl border border-white/10 bg-slate-950/60 shadow-xl transition-all duration-300 hover:border-emerald-500/50 hover:-translate-y-1">
+                <div class="group relative overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:border-emerald-400 hover:shadow-xl hover:-translate-y-1">
                   
                   <!-- Imagen con Sello de Vendido -->
-                  <div class="relative h-56 w-full overflow-hidden bg-slate-900">
+                  <div class="relative h-56 w-full overflow-hidden bg-slate-100">
                     <img [src]="item.imagenPrincipal" [alt]="item.nombre" 
                          class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
                     
-                    <!-- Sello de Vendido en Esquina -->
                     <div class="absolute top-3 right-3">
-                      <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-white shadow-lg shadow-emerald-950/80 ring-2 ring-emerald-400/30">
+                      <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-3 py-1 text-xs font-black uppercase tracking-wider text-white shadow-md">
                         <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 20 20">
                           <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
                         </svg>
@@ -536,10 +540,9 @@ const DEFAULT_HERO_SLIDES: CarouselSlide[] = [
                       </span>
                     </div>
 
-                    <!-- Tiempo de Venta -->
                     @if (item.tiempoVenta) {
                       <div class="absolute bottom-3 left-3">
-                        <span class="inline-flex items-center gap-1 rounded-lg bg-black/60 backdrop-blur-md px-2.5 py-1 text-[10px] font-bold text-amber-300 border border-white/10">
+                        <span class="inline-flex items-center gap-1 rounded-lg bg-slate-950/75 backdrop-blur-md px-2.5 py-1 text-xs font-bold text-amber-300 border border-white/15">
                           ⚡ {{ item.tiempoVenta }}
                         </span>
                       </div>
@@ -549,27 +552,26 @@ const DEFAULT_HERO_SLIDES: CarouselSlide[] = [
                   <!-- Contenido de la Tarjeta -->
                   <div class="p-5 space-y-3">
                     <div>
-                      <h4 class="font-heading text-base font-bold text-white group-hover:text-emerald-400 transition-colors line-clamp-1">
+                      <h4 class="font-heading text-lg font-bold text-slate-900 group-hover:text-emerald-600 transition-colors line-clamp-1">
                         {{ item.nombre }}
                       </h4>
-                      <div class="flex items-center gap-2 text-xs text-slate-400 mt-1">
+                      <div class="flex items-center gap-2 text-sm text-slate-500 mt-1">
                         <span>📅 {{ item.anio }}</span>
                         <span>•</span>
                         <span>📍 {{ item.ubicacion || 'Cumbayá, Ecuador' }}</span>
                       </div>
                     </div>
 
-                    <!-- Testimonio del Cliente -->
                     @if (item.testimonio) {
-                      <div class="rounded-xl bg-white/5 border border-white/5 p-3 text-xs text-slate-300 italic leading-relaxed">
+                      <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 text-sm text-slate-700 italic leading-relaxed">
                         “{{ item.testimonio }}”
                       </div>
                     }
 
-                    <div class="pt-2 border-t border-white/10 flex items-center justify-between text-xs">
-                      <span class="text-slate-400 font-medium">Transacción Concluida</span>
-                      <span class="font-bold text-emerald-400 flex items-center gap-1">
-                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                    <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm">
+                      <span class="text-slate-500 font-medium">Transacción Concluida</span>
+                      <span class="font-bold text-emerald-600 flex items-center gap-1.5">
+                        <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
                         Verificado 100%
                       </span>
                     </div>
@@ -584,11 +586,12 @@ const DEFAULT_HERO_SLIDES: CarouselSlide[] = [
               <div class="mt-6 flex justify-center gap-2">
                 @for (v of soldVehicles(); track v.id) {
                   <button (click)="setSoldSlide($index)" 
-                          class="h-1.5 rounded-full transition-all duration-300 focus:outline-none cursor-pointer"
-                          [class.w-6]="activeSoldIndex() === $index"
-                          [class.bg-emerald-500]="activeSoldIndex() === $index"
-                          [class.w-1.5]="activeSoldIndex() !== $index"
-                          [class.bg-white/20]="activeSoldIndex() !== $index">
+                          class="h-2 rounded-full transition-all duration-300 focus:outline-none cursor-pointer"
+                          [class.w-7]="activeSoldIndex() === $index"
+                          [class.bg-emerald-600]="activeSoldIndex() === $index"
+                          [class.w-2]="activeSoldIndex() !== $index"
+                          [class.bg-slate-300]="activeSoldIndex() !== $index"
+                          aria-label="Ver entrega">
                   </button>
                 }
               </div>
@@ -599,76 +602,65 @@ const DEFAULT_HERO_SLIDES: CarouselSlide[] = [
         </div>
       </section>
 
-      <!-- SELL YOUR CAR (CTA DE CAPTACIÓN DE AUTOS USADOS) -->
-      <section id="vende-tu-vehiculo" class="relative overflow-hidden bg-slate-950 py-20 text-white border-t border-slate-800 scroll-mt-20 transition-all duration-500">
-        <!-- Background Image with Gradient Overlay -->
-        <div class="absolute inset-0 z-0">
-          <img src="/banners/sell-car-banner.jpg" 
-               alt="Vende tu vehículo con Goldreef Autos" 
-               class="h-full w-full object-cover opacity-50 sm:opacity-55 transition-opacity" />
-          <div class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-slate-950/40"></div>
-          <div class="absolute inset-0 bg-gradient-to-b from-slate-950 via-transparent to-slate-950/85"></div>
-          <div class="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-emerald-500/15 blur-3xl"></div>
-          <div class="absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-blue-500/15 blur-3xl"></div>
-        </div>
-
+      <!-- 5. SELL YOUR CAR (Fondo Blanco/Claro Elegante y Legible) -->
+      <section id="vende-tu-vehiculo" class="relative overflow-hidden bg-slate-50 py-14 sm:py-20 text-slate-900 border-t border-slate-200 scroll-mt-20 transition-all duration-500">
         <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             
             <!-- Left Column: Copy & Value Proposition -->
-            <div class="lg:col-span-7 space-y-6">
-              <span class="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-emerald-400 ring-1 ring-emerald-500/25">
-                <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <div class="lg:col-span-7 space-y-5">
+              <span class="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-emerald-800 border border-emerald-200">
+                <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
                 Consignación & Compra Directa
               </span>
 
-              <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
-                ¿Estás pensando vender tu vehículo usado? <span class="text-emerald-400">Véndelo con nosotros.</span>
+              <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 leading-tight">
+                ¿Estás pensando vender tu vehículo usado? <span class="text-emerald-600">Véndelo con nosotros.</span>
               </h2>
 
-              <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+              <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
                 Obtén la mejor cotización con tasación inmediata, máxima seguridad legal y la rapidez que mereces. Olvídate de lidiar con desconocidos, riesgos de estafas o trámites engorrosos.
               </p>
 
               <!-- 4 Value Pillars Grid -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                <div class="flex items-start gap-3 rounded-2xl bg-white/5 border border-white/10 p-3.5 backdrop-blur-xs">
-                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400 text-lg">⚡</span>
+                <div class="flex items-start gap-3 rounded-2xl bg-white border border-slate-200 p-4 shadow-xs">
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 text-lg">⚡</span>
                   <div>
-                    <h4 class="text-xs font-bold text-white uppercase tracking-wider">Tasación Justa & Rápida</h4>
-                    <p class="text-[11px] text-slate-400 mt-0.5">Evaluamos tu auto según el valor real de mercado.</p>
+                    <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wide">Tasación Justa & Rápida</h4>
+                    <p class="text-sm text-slate-600 mt-0.5">Evaluamos tu auto según el valor real de mercado.</p>
                   </div>
                 </div>
 
-                <div class="flex items-start gap-3 rounded-2xl bg-white/5 border border-white/10 p-3.5 backdrop-blur-xs">
-                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-500/20 text-blue-400 text-lg">🛡️</span>
+                <div class="flex items-start gap-3 rounded-2xl bg-white border border-slate-200 p-4 shadow-xs">
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-700 text-lg">🛡️</span>
                   <div>
-                    <h4 class="text-xs font-bold text-white uppercase tracking-wider">Seguridad Total 100%</h4>
-                    <p class="text-[11px] text-slate-400 mt-0.5">Cero riesgos de estafas o cheques sin fondos.</p>
+                    <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wide">Seguridad Total 100%</h4>
+                    <p class="text-sm text-slate-600 mt-0.5">Cero riesgos de estafas o cheques sin fondos.</p>
                   </div>
                 </div>
 
-                <div class="flex items-start gap-3 rounded-2xl bg-white/5 border border-white/10 p-3.5 backdrop-blur-xs">
-                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/20 text-amber-400 text-lg">📢</span>
+                <div class="flex items-start gap-3 rounded-2xl bg-white border border-slate-200 p-4 shadow-xs">
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700 text-lg">📢</span>
                   <div>
-                    <h4 class="text-xs font-bold text-white uppercase tracking-wider">Máxima Exposición</h4>
-                    <p class="text-[11px] text-slate-400 mt-0.5">Miles de compradores calificados en todo el país.</p>
+                    <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wide">Máxima Exposición</h4>
+                    <p class="text-sm text-slate-600 mt-0.5">Miles de compradores calificados en todo el país.</p>
                   </div>
                 </div>
 
-                <div class="flex items-start gap-3 rounded-2xl bg-white/5 border border-white/10 p-3.5 backdrop-blur-xs">
-                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-500/20 text-purple-400 text-lg">💵</span>
+                <div class="flex items-start gap-3 rounded-2xl bg-white border border-slate-200 p-4 shadow-xs">
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-100 text-purple-700 text-lg">💵</span>
                   <div>
-                    <h4 class="text-xs font-bold text-white uppercase tracking-wider">Pago o Consignación</h4>
-                    <p class="text-[11px] text-slate-400 mt-0.5">Compra inmediata de tu unidad o consignación flexible.</p>
+                    <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wide">Pago o Consignación</h4>
+                    <p class="text-sm text-slate-600 mt-0.5">Compra inmediata de tu unidad o consignación flexible.</p>
                   </div>
                 </div>
               </div>
 
               <!-- Action Buttons -->
-              <div class="flex flex-wrap items-center gap-4 pt-4">
+              <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5 pt-3">
                 <a [href]="getWhatsAppSellLink()" target="_blank"
-                   class="inline-flex items-center gap-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 px-6 py-4 text-sm font-extrabold text-white shadow-xl shadow-emerald-500/30 hover:scale-105 active:scale-95 transition-all cursor-pointer">
+                   class="inline-flex items-center justify-center gap-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 px-6 py-4 text-sm sm:text-base font-extrabold text-white shadow-lg shadow-emerald-600/25 transition-all cursor-pointer">
                   <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
                     <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
                   </svg>
@@ -676,8 +668,8 @@ const DEFAULT_HERO_SLIDES: CarouselSlide[] = [
                 </a>
 
                 <button (click)="openSellModal()" type="button"
-                        class="inline-flex items-center gap-2 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 px-6 py-4 text-sm font-bold text-white transition-all cursor-pointer">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        class="inline-flex items-center justify-center gap-2 rounded-2xl bg-white hover:bg-slate-100 border border-slate-300 px-6 py-4 text-sm sm:text-base font-bold text-slate-800 shadow-xs transition-all cursor-pointer">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                   </svg>
                   Llenar Ficha de Tasación
@@ -687,48 +679,48 @@ const DEFAULT_HERO_SLIDES: CarouselSlide[] = [
 
             <!-- Right Column: Quick Sell Card Form -->
             <div class="lg:col-span-5">
-              <div class="rounded-3xl border border-white/15 bg-white/10 p-6 sm:p-8 backdrop-blur-md shadow-2xl">
-                <div class="flex items-center justify-between pb-4 border-b border-white/10">
+              <div class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xl">
+                <div class="flex items-center justify-between pb-4 border-b border-slate-100">
                   <div>
-                    <h3 class="text-lg font-bold text-white">Tasación Rápida</h3>
-                    <p class="text-xs text-slate-300">Recibe una estimación en menos de 24 horas</p>
+                    <h3 class="text-xl font-bold text-slate-900">Tasación Rápida</h3>
+                    <p class="text-sm text-slate-500">Recibe una estimación en menos de 24 horas</p>
                   </div>
-                  <span class="flex h-9 px-2.5 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400 font-extrabold text-xs">
+                  <span class="flex h-9 px-3 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 font-extrabold text-xs">
                     GRATIS
                   </span>
                 </div>
 
-                <form (submit)="onQuickAppraisalSubmit($event)" class="mt-6 space-y-3.5">
+                <form (submit)="onQuickAppraisalSubmit($event)" class="mt-6 space-y-4">
                   <div>
-                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300">Marca y Modelo *</label>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700">Marca y Modelo *</label>
                     <input type="text" [(ngModel)]="sellVehicle" name="quickVehicle" required placeholder="Ej. Toyota Hilux o Suzuki Swift"
-                           class="mt-1 w-full rounded-xl bg-slate-900/80 border border-white/15 px-3.5 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400" />
+                           class="mt-1.5 w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-base sm:text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-emerald-500" />
                   </div>
 
-                  <div class="grid grid-cols-2 gap-3">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300">Año *</label>
+                      <label class="block text-xs font-bold uppercase tracking-wider text-slate-700">Año *</label>
                       <input type="number" [(ngModel)]="sellYear" name="quickYear" required placeholder="Ej. 2021"
-                             class="mt-1 w-full rounded-xl bg-slate-900/80 border border-white/15 px-3.5 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400" />
+                             class="mt-1.5 w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-base sm:text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-emerald-500" />
                     </div>
                     <div>
-                      <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300">Kilometraje *</label>
+                      <label class="block text-xs font-bold uppercase tracking-wider text-slate-700">Kilometraje *</label>
                       <input type="text" [(ngModel)]="sellKm" name="quickKm" required placeholder="Ej. 35,000 km"
-                             class="mt-1 w-full rounded-xl bg-slate-900/80 border border-white/15 px-3.5 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400" />
+                             class="mt-1.5 w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-base sm:text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-emerald-500" />
                     </div>
                   </div>
 
                   <div>
-                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300">Tu WhatsApp de Contacto *</label>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700">Tu WhatsApp de Contacto *</label>
                     <input type="tel" [(ngModel)]="sellPhone" name="quickPhone" required placeholder="Ej. +593 98 684 7543"
-                           class="mt-1 w-full rounded-xl bg-slate-900/80 border border-white/15 px-3.5 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400" />
+                           class="mt-1.5 w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-base sm:text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-emerald-500" />
                   </div>
 
                   <button type="submit" 
-                          class="w-full mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 px-4 py-3 text-xs font-bold text-white shadow-lg shadow-emerald-500/30 transition-all cursor-pointer">
+                          class="w-full mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-5 py-3.5 text-sm sm:text-base font-bold text-white shadow-lg shadow-emerald-600/25 transition-all cursor-pointer">
                     Solicitar Cotización de Venta →
                   </button>
-                  <p class="text-[10px] text-center text-slate-400">Sin compromiso · Trato directo con la concesionaria</p>
+                  <p class="text-xs text-center text-slate-500">Sin compromiso · Trato directo con la concesionaria</p>
                 </form>
               </div>
             </div>
@@ -737,79 +729,79 @@ const DEFAULT_HERO_SLIDES: CarouselSlide[] = [
         </div>
       </section>
 
-    </div><!-- /fin del contenedor fade-in -->
+    </div>
 
-    <!-- Modal de Tasación Completa (Fuera del fade-in para que position: fixed responda exactamente al viewport visible) -->
+    <!-- Modal de Tasación Completa -->
     @if (isSellModalOpen()) {
       <div (click)="closeSellModal()"
            class="fixed inset-0 z-[999] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
         <div (click)="$event.stopPropagation()"
-             class="relative w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 my-auto">
-          <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+             class="relative w-full max-w-lg rounded-3xl bg-white p-6 sm:p-8 shadow-2xl border border-slate-200 my-auto">
+          <div class="flex items-center justify-between pb-4 border-b border-slate-100">
             <div>
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Vende Seguro</span>
-              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Ficha de Tasación de Vehículo Usado</h3>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Vende Seguro</span>
+              <h3 class="text-xl font-bold text-slate-900">Ficha de Tasación de Vehículo Usado</h3>
             </div>
-            <button (click)="closeSellModal()" type="button" class="rounded-full p-1.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+            <button (click)="closeSellModal()" type="button" class="rounded-full p-2 text-slate-400 hover:bg-slate-100 cursor-pointer" aria-label="Cerrar">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
           </div>
 
-          <form (submit)="onModalAppraisalSubmit($event)" class="mt-4 space-y-3.5">
-            <div class="grid grid-cols-2 gap-3">
+          <form (submit)="onModalAppraisalSubmit($event)" class="mt-4 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400">Tu Nombre *</label>
+                <label class="block text-xs font-bold text-slate-700 uppercase">Tu Nombre *</label>
                 <input type="text" [(ngModel)]="modalName" name="mName" required placeholder="Nombre completo"
-                       class="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500" />
+                       class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-500" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400">WhatsApp / Teléfono *</label>
+                <label class="block text-xs font-bold text-slate-700 uppercase">WhatsApp / Teléfono *</label>
                 <input type="tel" [(ngModel)]="modalPhone" name="mPhone" required placeholder="+593 98 684 7543"
-                       class="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500" />
+                       class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-500" />
               </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400">Marca y Modelo *</label>
+                <label class="block text-xs font-bold text-slate-700 uppercase">Marca y Modelo *</label>
                 <input type="text" [(ngModel)]="modalVehicle" name="mVehicle" required placeholder="Ej. Toyota RAV4"
-                       class="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500" />
+                       class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-500" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400">Año *</label>
+                <label class="block text-xs font-bold text-slate-700 uppercase">Año *</label>
                 <input type="number" [(ngModel)]="modalYear" name="mYear" required placeholder="Ej. 2022"
-                       class="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500" />
+                       class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-500" />
               </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400">Kilometraje *</label>
+                <label class="block text-xs font-bold text-slate-700 uppercase">Kilometraje *</label>
                 <input type="text" [(ngModel)]="modalKm" name="mKm" required placeholder="Ej. 42,000 km"
-                       class="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500" />
+                       class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-500" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400">Precio Pretendido (USD)</label>
+                <label class="block text-xs font-bold text-slate-700 uppercase">Precio Pretendido (USD)</label>
                 <input type="text" [(ngModel)]="modalPrice" name="mPrice" placeholder="Ej. 25,000 USD"
-                       class="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500" />
+                       class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-500" />
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400">Detalles adicionales (Estado, mantenimientos, ciudad)</label>
+              <label class="block text-xs font-bold text-slate-700 uppercase">Detalles adicionales (Estado, mantenimientos, ciudad)</label>
               <textarea [(ngModel)]="modalNotes" name="mNotes" rows="2" placeholder="Ej. Único dueño, papeles al día, matriculado en Quito..."
-                        class="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"></textarea>
+                        class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-500"></textarea>
             </div>
 
             <div class="pt-2 flex gap-3">
               <button type="button" (click)="closeSellModal()"
-                      class="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 py-2.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+                      class="flex-1 rounded-xl border border-slate-200 py-3 text-sm font-bold text-slate-700 hover:bg-slate-100 cursor-pointer">
                 Cancelar
               </button>
               <button type="submit"
-                      class="flex-1 rounded-xl bg-emerald-600 hover:bg-emerald-500 py-2.5 text-xs font-bold text-white shadow-md shadow-emerald-600/30 cursor-pointer">
+                      class="flex-1 rounded-xl bg-emerald-600 hover:bg-emerald-500 py-3 text-sm font-bold text-white shadow-md shadow-emerald-600/30 cursor-pointer">
                 Enviar a Tasador →
               </button>
             </div>
@@ -855,7 +847,6 @@ export class HomeComponent implements OnInit, OnDestroy {
       list[(index + 3) % count]
     ];
 
-    // Unique key per rotation so Angular re-creates the DOM elements
     return items.map((v, i) => ({ vehicle: v, trackKey: `${index}-${i}` }));
   });
 
@@ -994,7 +985,6 @@ export class HomeComponent implements OnInit, OnDestroy {
     }
   }
 
-  // Carousel Methods
   private startCarousel(): void {
     if (typeof window !== 'undefined') {
       this.carouselIntervalId = setInterval(() => {
@@ -1031,7 +1021,6 @@ export class HomeComponent implements OnInit, OnDestroy {
     }
   }
 
-  // Featured Carousel Slideshow Helper Methods
   private startFeaturedCarousel(): void {
     if (typeof window !== 'undefined') {
       this.featuredIntervalId = setInterval(() => {
@@ -1072,7 +1061,6 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.startFeaturedCarousel();
   }
 
-  // Search Submit
   protected onSearch(event: Event, query: string): void {
     event.preventDefault();
     const cleanQuery = query.trim();
@@ -1083,10 +1071,8 @@ export class HomeComponent implements OnInit, OnDestroy {
     }
   }
 
-  // Contact Form Submit
   protected onSubmit(): void {
     if (this.contactForm.valid) {
-      console.log('Mensaje de contacto enviado:', this.contactForm.value);
       this.formEnviado.set(true);
       setTimeout(() => {
         this.contactForm.reset();
@@ -1100,7 +1086,6 @@ export class HomeComponent implements OnInit, OnDestroy {
     return field ? field.invalid && (field.dirty || field.touched) : false;
   }
 
-  // Captación y Venta de Vehículos Usados
   protected readonly contact = COMPANY_CONTACT;
   protected sellVehicle = '';
   protected sellYear = '';
@@ -1161,4 +1146,3 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.closeSellModal();
   }
 }
-

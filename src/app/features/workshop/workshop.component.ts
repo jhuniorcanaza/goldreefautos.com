@@ -9,7 +9,7 @@ import { COMPANY_CONTACT, WHATSAPP_MESSAGES, openWhatsAppDirect, buildWhatsAppUr
   standalone: true,
   imports: [CommonModule, FormsModule, RouterModule],
   template: `
-    <div class="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors">
+    <div class="min-h-screen bg-white text-slate-800 transition-colors">
       
       <!-- Hero Header -->
       <section class="relative overflow-hidden bg-slate-950 py-16 sm:py-24 text-white border-b border-slate-800/80">
@@ -80,48 +80,48 @@ import { COMPANY_CONTACT, WHATSAPP_MESSAGES, openWhatsAppDirect, buildWhatsAppUr
         </div>
       </section>
 
-      <!-- Trust & Capabilities Strip (Interactive Cards) -->
-      <section class="border-b border-slate-800/80 bg-slate-900/90 py-8 transition-colors">
+      <!-- Trust & Capabilities Strip (Interactive Cards - Fondo Blanco) -->
+      <section class="border-b border-slate-200 bg-white py-8 transition-colors">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <button type="button" (click)="scrollToFormSection('repuestos')" class="p-3 rounded-2xl hover:bg-white/5 transition-all cursor-pointer group">
-              <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 mb-2 group-hover:scale-110 transition-transform">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center">
+            <button type="button" (click)="scrollToFormSection('repuestos')" class="p-3 sm:p-4 rounded-2xl hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-all cursor-pointer group">
+              <div class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-amber-500/15 text-amber-600 mb-2 group-hover:scale-110 transition-transform">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
                 </svg>
               </div>
-              <p class="font-heading text-lg sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-amber-400 transition-colors">Repuestos Garantizados</p>
-              <p class="mt-1 text-xs text-slate-400">Originales y de primer nivel</p>
+              <p class="font-heading text-base sm:text-xl font-bold text-slate-900 group-hover:text-amber-600 transition-colors">Repuestos Garantizados</p>
+              <p class="mt-1 text-xs sm:text-sm text-slate-500">Originales y de primer nivel</p>
             </button>
 
-            <button type="button" (click)="scrollToFormSection('repuestos')" class="p-3 rounded-2xl hover:bg-white/5 transition-all cursor-pointer group">
-              <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 mb-2 group-hover:scale-110 transition-transform">
+            <button type="button" (click)="scrollToFormSection('repuestos')" class="p-3 sm:p-4 rounded-2xl hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-all cursor-pointer group">
+              <div class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-amber-500/15 text-amber-600 mb-2 group-hover:scale-110 transition-transform">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                 </svg>
               </div>
-              <p class="font-heading text-lg sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-amber-400 transition-colors">Garantía BenziMotor</p>
-              <p class="mt-1 text-xs text-slate-400">Respaldo técnico comprobado</p>
+              <p class="font-heading text-base sm:text-xl font-bold text-slate-900 group-hover:text-amber-600 transition-colors">Garantía BenziMotor</p>
+              <p class="mt-1 text-xs sm:text-sm text-slate-500">Respaldo técnico comprobado</p>
             </button>
 
-            <button type="button" (click)="scrollToFormSection('repuestos')" class="p-3 rounded-2xl hover:bg-white/5 transition-all cursor-pointer group">
-              <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 mb-2 group-hover:scale-110 transition-transform">
+            <button type="button" (click)="scrollToFormSection('repuestos')" class="p-3 sm:p-4 rounded-2xl hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-all cursor-pointer group">
+              <div class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-amber-500/15 text-amber-600 mb-2 group-hover:scale-110 transition-transform">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
-              <p class="font-heading text-lg sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-amber-400 transition-colors">Respuesta Rápida</p>
-              <p class="mt-1 text-xs text-slate-400">Cotizaciones en tiempo récord</p>
+              <p class="font-heading text-base sm:text-xl font-bold text-slate-900 group-hover:text-amber-600 transition-colors">Respuesta Rápida</p>
+              <p class="mt-1 text-xs sm:text-sm text-slate-500">Cotizaciones en tiempo récord</p>
             </button>
 
-            <button type="button" (click)="scrollToFormSection('cita')" class="p-3 rounded-2xl hover:bg-white/5 transition-all cursor-pointer group">
-              <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 mb-2 group-hover:scale-110 transition-transform">
+            <button type="button" (click)="scrollToFormSection('cita')" class="p-3 sm:p-4 rounded-2xl hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-all cursor-pointer group">
+              <div class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-amber-500/15 text-amber-600 mb-2 group-hover:scale-110 transition-transform">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                 </svg>
               </div>
-              <p class="font-heading text-lg sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-amber-400 transition-colors">Taller Multimarca</p>
-              <p class="mt-1 text-xs text-slate-400">Mantenimiento e instalación</p>
+              <p class="font-heading text-base sm:text-xl font-bold text-slate-900 group-hover:text-amber-600 transition-colors">Taller Multimarca</p>
+              <p class="mt-1 text-xs sm:text-sm text-slate-500">Mantenimiento e instalación</p>
             </button>
           </div>
         </div>

@@ -4,16 +4,16 @@ import { Injectable, signal } from '@angular/core';
   providedIn: 'root'
 })
 export class ThemeService {
-  public readonly isDarkMode = signal<boolean>(true);
+  public readonly isDarkMode = signal<boolean>(false);
 
   constructor() {
     if (typeof window !== 'undefined') {
-      // La página siempre inicia en modo oscuro
-      this.isDarkMode.set(true);
-      this.applyTheme(true);
-      localStorage.setItem('theme', 'dark');
+      // La plataforma inicia siempre en modo claro (fondo blanco)
+      this.isDarkMode.set(false);
+      this.applyTheme(false);
+      localStorage.setItem('theme', 'light');
     } else {
-      this.isDarkMode.set(true);
+      this.isDarkMode.set(false);
     }
   }
 

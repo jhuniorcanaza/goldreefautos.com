@@ -12,12 +12,7 @@ import { WhatsAppFloatingComponent } from './shared/components/whatsapp-floating
 })
 export class App implements OnInit {
   protected readonly title = signal('ConcesionariaApp');
-  /**
-   * Estado de suspensión del servidor.
-   * Por defecto en true (suspendido). También consulta /service-status.json en tiempo real
-   * para poder reactivar o suspender desde la VPS en 1 segundo sin recompilar.
-   */
-  protected readonly isServiceSuspended = signal<boolean>(true);
+  protected readonly isServiceSuspended = signal<boolean>(false);
 
   public ngOnInit(): void {
     if (typeof window !== 'undefined') {
@@ -29,7 +24,7 @@ export class App implements OnInit {
           }
         })
         .catch(() => {
-          // Mantiene el valor por defecto
+          // Mantiene el sitio activo por defecto
         });
     }
   }
